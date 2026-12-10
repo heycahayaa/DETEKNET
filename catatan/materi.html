@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi | DETEKNET</title>
+<link rel="stylesheet" href="../css/kertas.css">
+</head>
+<body data-hal="materi" data-tab="materi" data-akar="../" data-kembali="../index.html">
+<a class="lompat" href="#lembar-kanan">lompat ke isi</a>
+<div class="meja">
+  <main class="buku">
+    <section class="lembar kiri" id="lembar-kiri" aria-label="Bab materi">
+      <h1>Catatan materi</h1>
+      <p>Pilih bab. Semua bisa diketuk dan dicoba.</p>
+      <div class="daftar-tab" role="tablist" aria-label="Bab materi" aria-orientation="vertical">
+        <button type="button" role="tab" id="tab-evaluasi" aria-controls="bab-evaluasi" aria-selected="true" tabindex="0" data-aksi="buka-tab">1. Evaluasi rancangan</button>
+        <button type="button" role="tab" id="tab-spof" aria-controls="bab-spof" aria-selected="false" tabindex="-1" data-aksi="buka-tab">2. Titik lemah</button>
+        <button type="button" role="tab" id="tab-ai" aria-controls="bab-ai" aria-selected="false" tabindex="-1" data-aksi="buka-tab">3. AI &amp; machine learning</button>
+        <button type="button" role="tab" id="tab-drive" aria-controls="bab-drive" aria-selected="false" tabindex="-1" data-aksi="buka-tab">4. Dokumentasi Drive</button>
+      </div>
+      <div class="tempel miring">
+        <b class="tulisan-tangan">rumus wajib</b>
+        <p>host = 2<sup>n</sup> − 2 (n = 32 − prefix)</p>
+        <p>efisiensi = host dibutuhkan ÷ host tersedia × 100%</p>
+      </div>
+    </section>
+    <section class="lembar kanan" id="lembar-kanan" tabindex="-1" aria-label="Isi bab">
+
+      <div role="tabpanel" id="bab-evaluasi" aria-labelledby="tab-evaluasi">
+        <h2>Tiga aspek evaluasi</h2>
+        <p>Ping berhasil cuma membuktikan perangkat bisa saling terhubung. Rancangan yang baik dinilai dari tiga aspek. Ketuk kartunya.</p>
+        <div class="kartu-balik-deret">
+          <button type="button" class="kartu-balik" aria-pressed="false" data-aksi="balik-kartu"><span class="muka">Efisiensi<small>ketuk buat balik</small></span><span class="punggung"><b>Hemat sumber daya.</b> Prefix sesuai jumlah host (VLSM), perangkat tidak berlebih, biaya sebanding manfaat.</span></button>
+          <button type="button" class="kartu-balik" aria-pressed="false" data-aksi="balik-kartu"><span class="muka">Keamanan<small>ketuk buat balik</small></span><span class="punggung"><b>Data terlindungi, layanan tetap jalan.</b> Segmen dipisah VLAN, ada ACL/firewall, WiFi tamu terpisah, tidak ada single point of failure.</span></button>
+          <button type="button" class="kartu-balik" aria-pressed="false" data-aksi="balik-kartu"><span class="muka">Skalabilitas<small>ketuk buat balik</small></span><span class="punggung"><b>Siap berkembang tanpa dirombak.</b> Ada blok alamat cadangan, port switch cadangan, dan susunan inti–distribusi–akses.</span></button>
+        </div>
+        <h3>Kalkulator efisiensi</h3>
+        <div class="kalkulator">
+          <label for="kal-butuh">host dibutuhkan: <span id="kal-butuh-v">25</span></label>
+          <input type="range" id="kal-butuh" min="2" max="126" value="25" data-ketik="kalkulator">
+          <label for="kal-pfx">prefix: <span id="kal-pfx-v">/24</span></label>
+          <input type="range" id="kal-pfx" min="24" max="30" value="24" data-ketik="kalkulator">
+          <div class="meter" aria-hidden="true"><div class="isi-meter" id="kal-isi"></div></div>
+          <p id="kal-hasil" aria-live="polite"></p>
+          <button type="button" class="pena kecil" data-aksi="prefix-terbaik"><span data-ikon="lampu"></span>cari prefix terbaik</button>
+        </div>
+        <div class="gulir-tabel">
+          <table class="tabel-catatan">
+            <caption>rancangan contoh vs perbaikan</caption>
+            <thead><tr><th scope="col">Segmen</th><th scope="col">Host</th><th scope="col">Contoh</th><th scope="col">Perbaikan</th><th scope="col">Efisiensi</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">WiFi siswa</th><td>100</td><td>/24</td><td>/25 (126)</td><td>79,4%</td></tr>
+              <tr><th scope="row">Lab TKJ</th><td>40</td><td>/24</td><td>/26 (62)</td><td>64,5%</td></tr>
+              <tr><th scope="row">Lab RPL</th><td>40</td><td>/24</td><td>/26 (62)</td><td>64,5%</td></tr>
+              <tr><th scope="row">Kantor guru</th><td>25</td><td>/24</td><td>/27 (30)</td><td>83,3%</td></tr>
+              <tr><th scope="row">Server</th><td>6</td><td>/24</td><td>/29 (6)</td><td>100%</td></tr>
+              <tr><th scope="row">Link antarrouter</th><td>2</td><td>–</td><td>/30 (2)</td><td>100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="bab-spof" aria-labelledby="tab-spof" hidden>
+        <h2>Single point of failure</h2>
+        <p><b>SPOF</b> = satu perangkat atau jalur yang kalau gagal bikin sebagian besar jaringan putus, karena tidak ada jalur pengganti. Coba sendiri:</p>
+        <div class="diagram-spof" id="diagram-spof">
+          <svg viewBox="0 0 420 260" role="img" aria-label="Router, switch inti, cadangan, dan empat ruang">
+            <g class="gb">
+              <path class="lewat-inti1" d="M210 52L150 112M150 132L50 212M150 132L160 212M150 132L260 212M150 132L370 212"/>
+              <path class="cadangan" d="M210 52L300 112M300 132L50 212M300 132L160 212M300 132L260 212M300 132L370 212" stroke-dasharray="7 5"/>
+              <g><path class="alat" d="M210 18c10 0 18 8 18 18s-8 18-18 18-18-8-18-18 8-18 18-18z"/><text x="210" y="40">R</text></g>
+              <g class="inti-1"><path class="alat" d="M118 110h64v24h-64z"/><text x="150" y="127">INTI</text></g>
+              <path class="silang-rusak" d="M126 104l48 36M174 104l-48 36"/>
+              <g class="cadangan"><path class="alat" d="M268 110h64v24h-64z"/><text x="300" y="127">INTI-2</text></g>
+              <g class="ruang"><path class="alat" d="M26 212h48v26H26z"/><text x="50" y="230">LAB</text></g>
+              <g class="ruang"><path class="alat" d="M134 212h52v26h-52z"/><text x="160" y="230">KTR</text></g>
+              <g class="ruang"><path class="alat" d="M236 212h48v26h-48z"/><text x="260" y="230">WIFI</text></g>
+              <g class="ruang"><path class="alat" d="M344 212h52v26h-52z"/><text x="370" y="230">SRV</text></g>
+            </g>
+          </svg>
+        </div>
+        <p class="papan-info" id="info-spof" role="status" aria-live="polite">Semua nyambung lewat satu switch inti.</p>
+        <p class="deret-pena">
+          <button type="button" class="pena" data-aksi="rusak-inti"><span data-ikon="silang"></span>rusak inti</button>
+          <button type="button" class="pena" data-aksi="pulihkan-inti"><span data-ikon="ulang"></span>perbaiki</button>
+          <button type="button" class="pena kuning" aria-pressed="false" data-aksi="pasang-cadangan">pasang inti cadangan</button>
+        </p>
+        <h3>Cara menghilangkan SPOF</h3>
+        <ul>
+          <li><b>Redundansi perangkat:</b> switch inti kedua, router cadangan.</li>
+          <li><b>Jalur ganda:</b> tiap switch akses nyambung ke dua inti.</li>
+          <li>Telusuri jalur dari sumber layanan (internet atau server) ke tiap ruang. Satu titik tanpa pengganti = SPOF.</li>
+        </ul>
+      </div>
+
+      <div role="tabpanel" id="bab-ai" aria-labelledby="tab-ai" hidden>
+        <h2>AI generatif buat audit</h2>
+        <p>Layanan chatbot yang diizinkan sekolah bisa bantu menganalisis rancangan. Tapi AI bisa <b>halusinasi</b>: salah dengan nada yakin. Jadi tiap saran wajib diverifikasi.</p>
+        <details class="lipatan"><summary>templat prompt yang etis</summary><div><code>Peranmu: auditor jaringan untuk SMK. Konteks: [kebutuhan host tiap ruang]. Rancangan kami: [topologi + tabel VLSM, tanpa password, tanpa IP publik]. Tugas: evaluasi efisiensi, keamanan, skalabilitas; maksimal 5 rekomendasi. Format: tabel aspek, temuan, rekomendasi, alasan. Tandai bagian yang kamu tidak yakin kebenarannya.</code></div></details>
+        <details class="lipatan"><summary>data yang nggak boleh masuk prompt</summary><div><ul><li>password router/WiFi, username admin</li><li>IP publik sekolah</li><li>nama, NIS, nomor HP</li></ul><p>Samarkan: <code>PASSWORD-DISAMARKAN</code>, <code>IP-PUBLIK</code>. Data pribadi dilindungi UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p></div></details>
+        <details class="lipatan"><summary>4 langkah verifikasi saran AI</summary><div><ol><li>Hitung ulang (misal 2<sup>n</sup> − 2).</li><li>Bandingkan dengan bahan bacaan/dokumentasi resmi.</li><li>Uji di Packet Tracer.</li><li>Putuskan terima/tolak dan catat buktinya.</li></ol></div></details>
+        <h3>Machine learning: deteksi anomali</h3>
+        <div class="stepper-ml" id="stepper-ml">
+          <svg viewBox="0 0 300 120" role="img" aria-label="Grafik lalu lintas 12 titik waktu">
+            <g id="st-batang"></g>
+            <path id="st-baseline" d=""/>
+            <path d="M4 110h292" stroke="#2e2a24" stroke-width="1.5"/>
+          </svg>
+          <ol class="langkah-ml"><li>kumpul data</li><li>pola normal</li><li>anomali</li><li>tindakan</li></ol>
+          <p class="teks-ml" id="teks-ml" aria-live="polite"></p>
+          <p class="deret-pena"><button type="button" class="pena" id="ml-mundur" data-aksi="ml-mundur"><span data-ikon="balik"></span>mundur</button><button type="button" class="pena tebal" id="ml-maju" data-aksi="ml-maju">maju<span data-ikon="panah"></span></button></p>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="bab-drive" aria-labelledby="tab-drive" hidden>
+        <h2>Dokumentasi di Drive</h2>
+        <ul class="pohon-folder" aria-label="Struktur folder">
+          <li>MikroNet_XI-TKJT_Kelompok-3/
+            <ul>
+              <li>01-Perencanaan/ <small>kebutuhan, topologi, VLSM, RAB</small></li>
+              <li>02-Evaluasi/ <small>lembar evaluasi, log AI, verifikasi</small></li>
+              <li>03-Konfigurasi/ <small>.pkt, export konfigurasi</small></li>
+              <li>04-Dokumentasi/ <small>foto, tangkapan layar</small></li>
+              <li>05-Presentasi/ <small>slide final</small></li>
+            </ul>
+          </li>
+        </ul>
+        <h3>Anatomi nama berkas</h3>
+        <p>Ketuk tiap bagian:</p>
+        <div class="anatomi">
+          <button type="button" data-aksi="sorot-nama" data-ket="Tanggal: tahun-bulan-tanggal tanpa spasi, biar urut otomatis.">20261209</button><span>_</span>
+          <button type="button" data-aksi="sorot-nama" data-ket="Kelompok: siapa pemilik berkas.">Kel3</button><span>_</span>
+          <button type="button" data-aksi="sorot-nama" data-ket="Isi: singkat dan jelas, kata dipisah tanda hubung.">Evaluasi-Topologi</button><span>_</span>
+          <button type="button" data-aksi="sorot-nama" data-ket="Versi: v1, v2, v3. Jangan pakai kata final atau fix.">v2</button>
+        </div>
+        <p class="papan-info" id="ket-anatomi" aria-live="polite">Format: TanggalKelompok_Isi_Versi.</p>
+        <h3>Tangga hak akses</h3>
+        <ol class="tangga-akses">
+          <li><b>Pelihat</b>: cuma baca. Misal kepala sekolah.</li>
+          <li><b>Pemberi komentar</b>: baca + komentar. Guru penilai, kelompok auditor, praktisi.</li>
+          <li><b>Editor</b>: boleh ubah isi. Anggota kelompok saja.</li>
+        </ol>
+        <p>Akses umum: <b>Dibatasi</b>. Hindari “siapa saja yang punya link”.</p>
+        <h3>Kerja bareng</h3>
+        <p><b>Histori versi</b> (File → Histori versi) buat lihat siapa ubah apa dan memulihkan versi lama. <b>Mode Saran</b> biar masukan nggak langsung menimpa tulisan teman.</p>
+        <h3>Urutan 5 slide</h3>
+        <ol><li>Kebutuhan &amp; rancangan awal</li><li>Temuan audit</li><li>Rekomendasi AI (diterima/ditolak)</li><li>Rancangan perbaikan + uji</li><li>Kesimpulan</li></ol>
+      </div>
+    </section>
+  </main>
+  <nav class="pembatas" id="pembatas" aria-label="Pembatas buku"></nav>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasil & Sertifikat | DETEKNET</title>
+<link rel="stylesheet" href="css/kertas.css">
+</head>
+<body data-hal="hasil" data-tab="hasil" data-kembali="peta.html">
+<a class="lompat" href="#lembar-kanan">lompat ke isi</a>
+<div class="meja">
+  <main class="buku">
+    <section class="lembar kiri" id="lembar-kiri" aria-label="Rekap">
+      <h1>Hasil penyelidikan</h1>
+      <div class="tempel miring"><ul id="ringkas-hasil"></ul></div>
+      <p>Nilai akhir = 60% rata-rata skor kasus + 40% nilai kuis terbaik.</p>
+      <div class="gulir-tabel">
+        <table class="tabel-catatan">
+          <caption>rekap berkas</caption>
+          <thead><tr><th scope="col">Berkas</th><th scope="col">Bintang</th><th scope="col">Skor</th><th scope="col">Main</th></tr></thead>
+          <tbody id="isi-rekap"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="lembar kanan" id="lembar-kanan" tabindex="-1" aria-label="Sertifikat">
+      <h2>Sertifikat</h2>
+      <div id="wadah-sertifikat"></div>
+    </section>
+  </main>
+  <nav class="pembatas" id="pembatas" aria-label="Pembatas buku"></nav>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

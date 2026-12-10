@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengaturan | DETEKNET</title>
+<link rel="stylesheet" href="css/kertas.css">
+</head>
+<body data-hal="atur" data-tab="atur" data-kembali="index.html">
+<a class="lompat" href="#lembar-kanan">lompat ke isi</a>
+<div class="meja">
+  <main class="buku">
+    <section class="lembar kiri" id="lembar-kiri" aria-label="Info pengaturan">
+      <h1>Pengaturan</h1>
+      <p>Semua catatan disimpan di browser ini saja. Ganti browser atau hapus data situs = mulai dari awal.</p>
+      <div class="tempel miring"><p>Pakai HP di kelas? Matikan suara biar nggak ganggu teman.</p></div>
+    </section>
+    <section class="lembar kanan" id="lembar-kanan" tabindex="-1" aria-label="Setelan">
+      <div class="baris-atur">
+        <span><b>Suara</b><small>bunyi kertas, ketukan pensil, nada benar/salah</small></span>
+        <button type="button" class="saklar" id="saklar-suara-atur" role="switch" aria-checked="true" data-aksi="saklar-setelan" data-kunci="suara"><span class="teks-saklar">nyala</span><span class="sr-only">Suara</span></button>
+      </div>
+      <div class="baris-atur">
+        <span><b>Animasi</b><small>matikan kalau pusing lihat halaman dibalik</small></span>
+        <button type="button" class="saklar" id="saklar-gerak" role="switch" aria-checked="true" data-aksi="saklar-setelan" data-kunci="gerak"><span class="teks-saklar">nyala</span><span class="sr-only">Animasi</span></button>
+      </div>
+      <div class="baris-atur">
+        <label for="ganti-nama"><b>Nama detektif</b><small>dipakai di sertifikat</small></label>
+        <div class="baris-isian">
+          <input class="garis-isi" id="ganti-nama" type="text" maxlength="40" autocomplete="name" data-enter="simpan-nama">
+          <button type="button" class="pena" data-aksi="simpan-nama">simpan</button>
+        </div>
+      </div>
+      <div class="baris-atur">
+        <span><b>Hapus progres</b><small>skor, bintang, dan nilai kuis hilang. Nama tetap.</small></span>
+        <button type="button" class="pena" id="reset-tanya" data-aksi="reset-tanya"><span data-ikon="ulang"></span>hapus progres</button>
+      </div>
+      <div class="tempel tempel-bantuan" id="konfirmasi-reset" role="alertdialog" aria-labelledby="teks-reset" hidden>
+        <p id="teks-reset"><b>Yakin?</b> Semua kasus disegel lagi dan nggak bisa dibatalkan.</p>
+        <p class="deret-pena"><button type="button" class="pena tebal" id="reset-ya" data-aksi="reset-ya">ya, hapus</button><button type="button" class="pena" id="reset-batal" data-aksi="reset-batal">batal</button></p>
+      </div>
+      <div class="coretan-pinggir" id="tanggapan-atur" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+  <nav class="pembatas" id="pembatas" aria-label="Pembatas buku"></nav>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

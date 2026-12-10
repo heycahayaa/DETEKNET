@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DETEKNET | Buku Kasus Auditor Jaringan</title>
+<link rel="stylesheet" href="css/kertas.css">
+</head>
+<body data-hal="sampul" data-tab="sampul">
+<a class="lompat" href="#lembar-kanan">lompat ke daftar isi</a>
+<div class="meja">
+  <main class="buku rata">
+    <section class="lembar kiri" id="lembar-kiri" aria-label="Sampul">
+      <div class="adegan" id="adegan">
+        <button type="button" class="pena kecil tombol-lewati" data-aksi="lewati-animasi">lewati animasi</button>
+        <p class="cap-judul">DETEKNET</p>
+        <p class="sub-judul">buku kasus auditor jaringan · XI TKJ</p>
+        <svg class="sketsa-sampul" viewBox="0 0 400 300" role="img" aria-labelledby="judul-adegan">
+          <title id="judul-adegan">Sketsa topologi sekolah. Switch inti dilingkari merah karena jadi titik lemah.</title>
+          <path class="goresan" pathLength="1" d="M171 40c-10 0-14-9-8-15 3-4 8-4 11-2 2-8 12-12 20-9 6 2 9 6 10 10 7-3 15 1 15 8 6 0 9 5 7 9-2 3-4 3-7 3z"/>
+          <path class="goresan" pathLength="1" d="M200 44c0 9 .5 17-.4 25"/>
+          <path class="goresan" pathLength="1" d="M200 70c11-.3 19 8 18.6 18.4-.4 10-8.6 18-19 17.6-9.8-.4-17.4-8.6-17-18.6.4-9.6 8-17 17.4-17.4z"/>
+          <path class="goresan" pathLength="1" d="M190 88h20M200 78v20"/>
+          <path class="goresan g2" pathLength="1" d="M200 106c.4 10 0 18 .3 32"/>
+          <path class="goresan g2" pathLength="1" d="M170 152c-36 16-82 50-118 80M185 164c-12 22-26 46-34 68M215 164c12 22 26 46 34 68M230 152c36 16 82 50 118 80"/>
+          <g class="goresan g3"><path pathLength="1" d="M34 232h38l1 26H33zM132 233l38-1 1 26-39 1zM231 232h38v27h-38zM330 233l38-1v26l-38 1z"/></g>
+          <text x="53" y="278" text-anchor="middle">LAB</text><text x="151" y="278" text-anchor="middle">KANTOR</text><text x="250" y="278" text-anchor="middle">WIFI</text><text x="349" y="278" text-anchor="middle">SERVER</text>
+          <g class="switch-inti" data-aksi="ketuk-switch" role="button" tabindex="0" aria-label="Switch inti">
+            <rect class="kena-sampul" x="160" y="130" width="80" height="44"/>
+            <path class="goresan g2" pathLength="1" d="M168 140c21-1 43 0 64-.4.6 8 .4 15 .2 23-21 .6-43 .4-64 .2-.5-8-.4-15-.2-22.8z"/>
+            <text x="200" y="157" text-anchor="middle">SW INTI</text>
+          </g>
+          <path class="lingkar-merah" pathLength="1" d="M152 150c-2-20 40-28 76-22 26 5 32 26 6 38-26 11-74 9-84-6-6-9 6-18 26-22"/>
+          <text class="teks-spof" x="262" y="128">SPOF?!</text>
+          <g class="kaca" data-aksi="ketuk-kaca" role="button" tabindex="0" aria-label="Kaca pembesar">
+            <circle class="kena-sampul" cx="318" cy="186" r="40"/>
+            <path class="lensa" d="M314 158c16-1 28 11 27 27-1 15-13 26-28 25-15-1-26-13-25-28 1-14 12-24 26-24z"/>
+            <path d="M334 206c8 8 16 16 25 26" stroke-width="7"/>
+          </g>
+        </svg>
+        <p class="pesan-adegan" id="pesan-adegan" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="lembar kanan" id="lembar-kanan" tabindex="-1" aria-label="Daftar isi">
+      <h1 id="sapaan">Halo!</h1>
+      <p class="ringkas-progres" id="ringkas-progres"></p>
+      <div class="tempel miring kartu-nama" id="kartu-nama" hidden>
+        <label class="tulisan-tangan" for="nama-pemain">nama detektif:</label>
+        <div class="baris-isian">
+          <input class="garis-isi" id="nama-pemain" type="text" maxlength="40" autocomplete="name" placeholder="nama lengkap" data-enter="simpan-nama-awal">
+          <button type="button" class="pena" data-aksi="simpan-nama-awal">simpan</button>
+        </div>
+        <div class="coretan-pinggir" id="tanggapan-nama" role="status" aria-live="polite"></div>
+      </div>
+      <h2>Daftar Isi</h2>
+      <ul class="daftar-isi">
+        <li><a class="utama" href="peta.html" data-aksi="mulai-selidik"><span data-ikon="kaca"></span>Mulai menyelidiki</a></li>
+        <li><a href="catatan/petunjuk.html"><span data-ikon="tanya"></span>Petunjuk</a></li>
+        <li><a href="catatan/materi.html"><span data-ikon="buku"></span>Materi</a></li>
+        <li><a href="pengaturan.html"><span data-ikon="gir"></span>Pengaturan</a></li>
+        <li><a href="catatan/tentang.html"><span data-ikon="info"></span>Tentang</a></li>
+      </ul>
+      <p>Enam berkas kasus nunggu dibuka. Tiap kasus yang ditutup membuka kasus berikutnya.</p>
+    </section>
+  </main>
+  <nav class="pembatas" id="pembatas" aria-label="Pembatas buku"></nav>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
